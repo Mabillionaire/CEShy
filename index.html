@@ -1,444 +1,427 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. E. Shy — Author · Poet · Imam</title>
+<title>C. E. Shy</title>
+<meta name="description" content="C. E. Shy, pen name of Mutawaf Abdus Shaheed. Novellas, flash fiction and poetry from Cleveland, Ohio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<script>
-  // Set initial theme before paint (no storage; follows device preference, defaults warm/light)
-  (function(){
-    try{
-      var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-    }catch(e){}
-  })();
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ============ THEME TOKENS ============ */
-  :root, [data-theme="light"]{
-    --bg:#F6F1E7; --bg-alt:#FBF8F1; --bg-alt2:#FFFFFF;
-    --line:#E3D9C5; --rule:#D8CCB4;
-    --text:#211C15; --text-soft:#4A4338; --text-dim:#6B6152;
-    --accent:#1E4D4A; --accent2:#A9802F; --accent-on:#F3EEE2;
-
-    --font-display:'Cormorant Garamond',Georgia,serif;
-    --font-alt:'Cormorant Garamond',Georgia,serif;
-    --font-body:'Spectral',Georgia,serif;
-    --font-label:'Inter',system-ui,sans-serif;
-    --font-sub:'Cormorant Garamond',Georgia,serif;
-
-    --display-weight:500; --alt-weight:600; --sub-weight:400;
-    --heading-transform:none; --sub-style:italic; --display-spacing:.01em;
-
-    --nav-bg:rgba(246,241,231,.92);
-    --sec-border:1px solid var(--rule);
-    --hero-glow:none; --page-glow:none;
-    --quote-bg:#143433; --quote-fg:#F3EEE2; --quote-mark:#C19A4A;
-    --feature-side-bg:#143433; --feature-side-fg:#F3EEE2;
-    --footer-bg:#143433; --footer-fg:#E9E2D2; --footer-border:0 solid transparent;
-    --portrait-filter:sepia(.12) contrast(1.02);
-    --cover-shadow:0 14px 30px -16px rgba(20,52,51,.6);
-    --cover-shadow-h:0 22px 44px -18px rgba(20,52,51,.75);
+  :root{
+    --bg:#15130F;
+    --bg-2:#1C1915;
+    --rule:#302B24;
+    --rule-soft:#241F1A;
+    --fg:#EDE7DA;
+    --fg-2:#B3AB9C;
+    --fg-3:#8A8275;
+    --accent:#C2703F;
+    --accent-2:#D9A441;
   }
-  [data-theme="dark"]{
-    --bg:#0C0B0A; --bg-alt:#161412; --bg-alt2:#1E1B17;
-    --line:#2C2823; --rule:#2C2823;
-    --text:#F3EEE4; --text-soft:#D8D1C6; --text-dim:#A7A097;
-    --accent:#F2A516; --accent2:#E0492C; --accent-on:#0C0B0A;
-
-    --font-display:'Anton',Impact,sans-serif;
-    --font-alt:'Archivo',system-ui,sans-serif;
-    --font-body:'Inter',system-ui,sans-serif;
-    --font-label:'Space Mono',monospace;
-    --font-sub:'Archivo',system-ui,sans-serif;
-
-    --display-weight:400; --alt-weight:800; --sub-weight:600;
-    --heading-transform:uppercase; --sub-style:normal; --display-spacing:0em;
-
-    --nav-bg:rgba(12,11,10,.86);
-    --sec-border:2px solid var(--accent2);
-    --hero-glow:radial-gradient(60% 80% at 85% 10%,rgba(242,165,22,.14),transparent 60%),radial-gradient(50% 60% at 5% 95%,rgba(224,73,44,.10),transparent 60%);
-    --page-glow:radial-gradient(50% 70% at 90% 0%,rgba(224,73,44,.14),transparent 60%);
-    --quote-bg:#161412; --quote-fg:#F3EEE4; --quote-mark:#F2A516;
-    --feature-side-bg:linear-gradient(150deg,#1E1B17,#241f18); --feature-side-fg:#F3EEE4;
-    --footer-bg:transparent; --footer-fg:#A7A097; --footer-border:2px solid var(--accent);
-    --portrait-filter:grayscale(1) contrast(1.08) brightness(.96);
-    --cover-shadow:0 0 0 1px var(--line); --cover-shadow-h:0 18px 34px -18px rgba(0,0,0,.8);
-  }
-
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    background:var(--bg); color:var(--text);
-    font-family:var(--font-body); font-size:17.5px; line-height:1.62;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Newsreader',Georgia,serif;
+    font-size:19px;
+    font-weight:300;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
   }
-  body,.nav,.navlink,.theme-toggle,.book .cover,.stat,.ecard,.anth,.equote,
-  .feature,.ft-side,footer,.tag,.portrait img{
-    transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease,filter .4s ease;
+  .wrap{max-width:940px;margin:0 auto;padding:0 32px}
+  .narrow{max-width:660px}
+  a{color:var(--fg)}
+  ::selection{background:var(--accent);color:#15130F}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+
+  /* ---------- masthead ---------- */
+  header{border-bottom:1px solid var(--rule)}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px 0 22px;flex-wrap:wrap}
+  .sitename{font-size:1.5rem;font-weight:400;letter-spacing:.02em;text-decoration:none}
+  .sitename i{font-style:italic;color:var(--fg-2);font-size:.82em}
+  nav{display:flex;gap:26px}
+  nav button{
+    background:none;border:none;cursor:pointer;padding:0 0 3px;
+    font-family:'Karla',system-ui,sans-serif;font-size:.82rem;letter-spacing:.02em;
+    color:var(--fg-3);border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
   }
-  .wrap{max-width:1140px;margin:0 auto;padding:0 30px}
-  ::selection{background:var(--accent);color:var(--accent-on)}
+  nav button:hover{color:var(--fg)}
+  nav button.on{color:var(--fg);border-bottom-color:var(--accent)}
 
-  /* ============ NAV ============ */
-  header.nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(9px);border-bottom:1px solid var(--rule)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
-  .brand{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--heading-transform);font-size:1.55rem;letter-spacing:.04em;text-decoration:none;color:var(--text)}
-  .brand b{color:var(--accent);font-weight:inherit}
-  .nav-right{display:flex;align-items:center;gap:10px}
-  nav.menu{display:flex;gap:4px}
-  .navlink{font-family:var(--font-label);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text-dim);background:none;border:1px solid transparent;padding:9px 15px;border-radius:3px;cursor:pointer}
-  .navlink:hover{color:var(--text)}
-  .navlink.active{color:var(--accent);background:var(--bg-alt);border-color:var(--line)}
-  .theme-toggle{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-label);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);background:var(--bg-alt);border:1px solid var(--line);padding:9px 14px;border-radius:40px;cursor:pointer}
-  .theme-toggle:hover{color:var(--text);border-color:var(--accent)}
-  .theme-toggle svg{width:15px;height:15px;display:block}
-  [data-theme="light"] .tt-dark{display:none}
-  [data-theme="dark"] .tt-light{display:none}
-  .tt-light,.tt-dark{display:inline-flex;align-items:center;gap:8px}
-
-  /* ============ PAGE SWITCH ============ */
   .page{display:none}
-  .page.show{display:block;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .page.on{display:block}
 
-  /* ============ HERO ============ */
-  .hero{position:relative;padding:88px 0 66px;border-bottom:1px solid var(--rule);overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:var(--hero-glow);pointer-events:none}
-  .kicker{position:relative;font-family:var(--font-label);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:24px}
-  .hero h1{position:relative;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--heading-transform);font-size:clamp(3.6rem,13vw,9.5rem);line-height:.86;letter-spacing:var(--display-spacing)}
-  .hero h1 .out{color:var(--text)}
-  [data-theme="dark"] .hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--text)}
-  .hero .names{position:relative;font-family:var(--font-sub);font-style:var(--sub-style);font-weight:var(--sub-weight);font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--text-soft);margin-top:22px;letter-spacing:.01em}
-  .hero .names b{color:var(--accent);font-weight:inherit}
-  [data-theme="dark"] .hero .names b{color:var(--text)}
-  .hero .lede{position:relative;max-width:48ch;margin-top:26px;font-size:1.2rem;color:var(--text-soft)}
-  .hero .pull{position:relative;margin-top:42px;padding-left:24px;border-left:3px solid var(--accent2);font-family:var(--font-alt);font-weight:var(--alt-weight);text-transform:var(--heading-transform);font-style:var(--sub-style);font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.2;color:var(--accent);max-width:24ch}
-  [data-theme="dark"] .hero .pull{border-left:none;padding-left:0;font-style:normal;color:var(--accent)}
+  /* ---------- opening ---------- */
+  .opening{padding:76px 0 62px;border-bottom:1px solid var(--rule)}
+  .opening h1{font-size:clamp(2.6rem,6.4vw,4.4rem);font-weight:300;line-height:1.04;letter-spacing:-.015em}
+  .opening .alt{font-size:1.06rem;color:var(--fg-2);margin-top:20px;font-style:italic}
+  .opening .intro{max-width:52ch;margin-top:26px;font-size:1.12rem;color:var(--fg-2)}
+  .said{margin-top:44px;padding-left:22px;border-left:2px solid var(--accent);max-width:44ch}
+  .said q{font-size:1.32rem;font-style:italic;quotes:none;display:block;line-height:1.42}
+  .said .attr{font-family:'Karla',sans-serif;font-size:.78rem;color:var(--fg-3);margin-top:12px}
 
-  /* ============ SECTION SCAFFOLD ============ */
-  section.block{padding:80px 0;border-bottom:1px solid var(--rule)}
-  .sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:44px;border-bottom:var(--sec-border);padding-bottom:16px}
-  .sec-idx{font-family:var(--font-label);font-size:.8rem;letter-spacing:.12em;color:var(--accent2);padding-bottom:4px}
-  [data-theme="dark"] .sec-idx::before{content:"["}
-  [data-theme="dark"] .sec-idx::after{content:"]"}
-  .sec-title{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--heading-transform);font-size:clamp(2.2rem,6vw,4rem);line-height:.9;letter-spacing:var(--display-spacing)}
-  .sec-meta{margin-left:auto;font-family:var(--font-label);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);text-align:right;padding-bottom:6px}
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:1.9rem;font-weight:400;letter-spacing:-.01em;margin-bottom:8px}
+  .standfirst{color:var(--fg-2);max-width:56ch;margin-bottom:36px;font-size:1.04rem}
+  h3{font-size:1.24rem;font-weight:400;margin-bottom:10px}
+  p+p{margin-top:18px}
+  .body-copy p{color:var(--fg-2)}
+  .body-copy strong{color:var(--fg);font-weight:400}
+  .body-copy a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .body-copy a:hover{border-bottom-color:var(--accent-2)}
+  em{font-style:italic}
 
-  /* ============ BIO ============ */
-  .bio-grid{display:grid;grid-template-columns:320px 1fr;gap:54px;align-items:start}
-  .portrait{position:relative}
-  .portrait img{width:100%;display:block;border-radius:3px;filter:var(--portrait-filter);box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
-  .portrait .cap{font-family:var(--font-label);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-top:13px;text-align:center}
-  .bio-body p{margin-bottom:20px;color:var(--text-soft);font-size:1.07rem}
-  .bio-body p b{color:var(--text);font-weight:600}
-  [data-theme="light"] .bio-body p:first-child::first-letter{font-family:var(--font-display);font-size:4.2rem;float:left;line-height:.72;padding:6px 12px 0 0;color:var(--accent);font-weight:600}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px;border-radius:3px;overflow:hidden}
-  .stat{background:var(--bg-alt);padding:22px 18px}
-  .stat .n{font-family:var(--font-display);font-weight:var(--display-weight);font-size:2.3rem;color:var(--accent);line-height:1}
-  .stat .l{font-family:var(--font-label);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
+  /* ---------- biography ---------- */
+  .bio{display:grid;grid-template-columns:1fr 236px;gap:52px;align-items:start}
+  .bio figure img{width:100%;display:block;filter:grayscale(1) brightness(.92) contrast(1.05)}
+  .bio figcaption{font-family:'Karla',sans-serif;font-size:.76rem;color:var(--fg-3);margin-top:10px;line-height:1.5}
+  .dates{margin-top:32px;padding-top:22px;border-top:1px solid var(--rule-soft);font-family:'Karla',sans-serif;font-size:.84rem;color:var(--fg-3)}
+  .dates div{display:flex;gap:14px;padding:5px 0}
+  .dates span{color:var(--accent-2);min-width:44px}
 
-  /* ============ BOOKS ============ */
-  .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:36px 28px}
-  .book{display:flex;flex-direction:column}
-  .cover{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:2px;background:var(--accent);box-shadow:var(--cover-shadow);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
-  .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-  .book:hover .cover{transform:translateY(-6px);box-shadow:var(--cover-shadow-h)}
-  [data-theme="dark"] .book:hover .cover{outline:1px solid var(--accent)}
-  .book:hover .cover img{transform:scale(1.03)}
-  .book h4{font-family:var(--font-alt);font-weight:var(--alt-weight);text-transform:var(--heading-transform);font-size:1.1rem;line-height:1.12;margin-top:15px;color:var(--text)}
-  .book .meta{font-family:var(--font-label);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin-top:6px}
-  .book .desc{font-size:.9rem;color:var(--text-dim);margin-top:8px;font-style:italic}
-  .book .price{font-family:var(--font-label);font-size:.72rem;color:var(--text-soft);margin-top:8px;letter-spacing:.03em}
+  /* ---------- books ---------- */
+  .book{display:grid;grid-template-columns:96px 1fr;gap:26px;padding:26px 0;border-top:1px solid var(--rule-soft);align-items:start}
+  .book:first-of-type{border-top:none;padding-top:6px}
+  .book img{width:100%;display:block;background:var(--bg-2)}
+  .book h3{margin-bottom:4px}
+  .book .form{font-family:'Karla',sans-serif;font-size:.78rem;color:var(--fg-3);margin-bottom:10px}
+  .book blockquote{font-style:italic;color:var(--fg-2);border-left:2px solid var(--rule);padding-left:16px;font-size:1rem}
+  .book blockquote cite{display:block;font-style:normal;font-family:'Karla',sans-serif;font-size:.74rem;color:var(--fg-3);margin-top:7px}
+  .book .contains{color:var(--fg-2);font-size:1rem}
+  .note{font-family:'Karla',sans-serif;font-size:.82rem;color:var(--fg-3);margin-top:34px;padding-top:18px;border-top:1px solid var(--rule-soft)}
 
-  /* ============ ANTHOLOGIES ============ */
-  .anth-list{border-top:1px solid var(--line)}
-  .anth{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line)}
-  .anth:hover{background:var(--bg-alt);padding-left:16px}
-  .anth .yr{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.9rem;color:var(--accent2);line-height:1}
-  .anth h4{font-family:var(--font-alt);font-weight:var(--alt-weight);text-transform:var(--heading-transform);font-size:1.28rem;color:var(--text)}
-  .anth p{color:var(--text-dim);font-size:.94rem;margin-top:3px}
-  .anth .role{font-family:var(--font-label);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+  /* ---------- lists ---------- */
+  .entry{padding:20px 0;border-top:1px solid var(--rule-soft)}
+  .entry:first-of-type{border-top:none}
+  .entry h3{margin-bottom:3px}
+  .entry .meta{font-family:'Karla',sans-serif;font-size:.78rem;color:var(--fg-3)}
+  .entry p{color:var(--fg-2);font-size:1rem;margin-top:7px}
+  .entry a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid transparent}
+  .entry a:hover{border-bottom-color:var(--accent-2)}
 
-  /* ============ ESSAYS ============ */
-  .equote{background:var(--quote-bg);color:var(--quote-fg);border-radius:4px;padding:52px 50px;margin-bottom:40px;position:relative;border-left:4px solid transparent}
-  [data-theme="dark"] .equote{border-left-color:var(--accent);border:1px solid var(--line);border-left:4px solid var(--accent)}
-  .equote .mark{font-family:var(--font-display);font-size:6rem;line-height:.5;color:var(--quote-mark);opacity:.55;position:absolute;top:36px;left:28px}
-  [data-theme="dark"] .equote .mark{display:none}
-  .equote blockquote{font-family:var(--font-alt);font-weight:var(--alt-weight);font-style:var(--sub-style);text-transform:var(--heading-transform);font-size:clamp(1.4rem,3.4vw,2.15rem);line-height:1.22;max-width:34ch;margin-left:44px}
-  [data-theme="dark"] .equote blockquote{margin-left:0;line-height:1.12}
-  .equote cite{display:block;font-family:var(--font-label);font-style:normal;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--quote-mark);margin-top:22px;margin-left:44px}
-  [data-theme="dark"] .equote cite{margin-left:0;color:var(--accent)}
-  .essay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .ecard{background:var(--bg-alt);padding:28px}
-  .ecard:hover{background:var(--bg-alt2)}
-  .ecard .where{font-family:var(--font-label);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
-  .ecard h4{font-family:var(--font-alt);font-weight:var(--alt-weight);text-transform:var(--heading-transform);font-size:1.28rem;margin-top:11px;color:var(--text)}
-  .ecard p{color:var(--text-dim);font-size:.93rem;margin-top:9px}
+  /* ---------- anthologies with covers ---------- */
+  .anthology{display:grid;grid-template-columns:88px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--rule-soft);align-items:start}
+  .anthology:first-of-type{border-top:none;padding-top:6px}
+  .anthology img{width:100%;display:block;background:var(--bg-2)}
+  .anthology h3{margin-bottom:3px}
+  .anthology h3 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .anthology h3 a:hover{border-bottom-color:var(--accent)}
+  .anthology .meta{font-family:'Karla',sans-serif;font-size:.78rem;color:var(--fg-3);margin-bottom:8px}
+  .anthology p{color:var(--fg-2);font-size:1rem}
 
-  /* ============ PROSE PAGES ============ */
-  .page-hero{position:relative;padding:92px 0 60px;border-bottom:1px solid var(--rule);overflow:hidden}
-  .page-hero::before{content:"";position:absolute;inset:0;background:var(--page-glow);pointer-events:none}
-  .page-hero h1{position:relative;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--heading-transform);font-size:clamp(3rem,10vw,7rem);line-height:.88;letter-spacing:var(--display-spacing)}
-  .page-hero .lede{position:relative;max-width:54ch;margin-top:24px;font-size:1.22rem;color:var(--text-soft)}
-  .prose{max-width:70ch;padding:66px 0}
-  .prose p{margin-bottom:24px;font-size:1.1rem;color:var(--text-soft)}
-  .prose p b{color:var(--text)}
-  .prose em{color:var(--accent);font-style:italic}
-  [data-theme="dark"] .prose em{font-style:normal}
-  .marker{font-family:var(--font-label);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);display:block;margin-bottom:9px}
-  .feature{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:48px 0;background:var(--bg-alt)}
-  .ft-text{padding:42px}
-  .ft-side{background:var(--feature-side-bg);color:var(--feature-side-fg);padding:42px;display:flex;flex-direction:column;justify-content:center}
-  .feature h3{font-family:var(--font-alt);font-weight:var(--alt-weight);text-transform:var(--heading-transform);font-size:1.5rem;margin-bottom:13px;color:var(--text)}
-  .ft-side h3{color:var(--feature-side-fg)}
-  .ft-side .big{font-family:var(--font-display);font-weight:var(--display-weight);font-size:3.4rem;color:var(--accent2);line-height:1;margin-bottom:6px}
-  [data-theme="dark"] .ft-side .big{color:var(--accent)}
-  .ft-side p{color:var(--feature-side-fg);opacity:.9}
-  .tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-  .tag{font-family:var(--font-label);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);color:var(--text-dim);padding:7px 14px;border-radius:40px}
-  .tag:hover{border-color:var(--accent);color:var(--accent)}
+  /* ---------- collaborations ---------- */
+  .collab{padding:34px 0;border-top:1px solid var(--rule-soft)}
+  .collab:first-of-type{border-top:none;padding-top:4px}
+  .collab figure{margin-bottom:16px;background:var(--bg-2)}
+  .collab img{width:100%;display:block}
+  .collab h3{margin-bottom:3px}
+  .collab h3 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .collab h3 a:hover{border-bottom-color:var(--accent)}
+  .collab .meta{font-family:'Karla',sans-serif;font-size:.78rem;color:var(--fg-3);margin-bottom:9px}
+  .collab p{color:var(--fg-2);font-size:1rem}
 
-  /* ============ FOOTER ============ */
-  footer{padding:58px 0 74px;background:var(--footer-bg);color:var(--footer-fg);border-top:var(--footer-border)}
-  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
-  .fbrand{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--heading-transform);font-size:2.2rem;color:var(--footer-fg)}
-  .fbrand b{color:var(--accent);font-weight:inherit}
-  footer p{font-family:var(--font-label);font-size:.76rem;color:var(--footer-fg);opacity:.85;max-width:42ch;line-height:1.75}
-  footer a{color:var(--accent);text-decoration:none}
-  [data-theme="light"] footer a{color:var(--accent2)}
+  /* ---------- album ---------- */
+  .album{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:start}
+  .album h2{margin-bottom:4px}
+  .album .credits{font-family:'Karla',sans-serif;font-size:.82rem;color:var(--fg-3);margin-bottom:22px}
+  .album iframe{width:100%;border:0;display:block}
+  .listen{display:inline-block;font-family:'Karla',sans-serif;font-size:.84rem;color:var(--accent-2);text-decoration:none;margin-top:20px;border-bottom:1px solid var(--rule)}
+  .listen:hover{border-bottom-color:var(--accent-2)}
+  .songs{columns:2;column-gap:38px;margin-top:30px;font-family:'Karla',sans-serif;font-size:.86rem;color:var(--fg-2)}
+  .songs div{padding:5px 0;break-inside:avoid;border-bottom:1px solid var(--rule-soft)}
+  .songs span{color:var(--fg-3);margin-right:11px}
 
-  /* ============ FOCUS / MOTION ============ */
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-  @media(max-width:820px){
-    .nav-inner{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:10px}
-    .brand{font-size:1.25rem}
-    .navlink{padding:8px 10px;font-size:.62rem;letter-spacing:.06em}
-    .theme-toggle{padding:8px 11px;font-size:.6rem}
-    .bio-grid{grid-template-columns:1fr;gap:32px}
-    .portrait{max-width:280px;margin:0 auto}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .feature{grid-template-columns:1fr}
-    .anth{grid-template-columns:66px 1fr;gap:14px}
-    .anth .role{grid-column:2;justify-self:start}
-    .sec-meta{display:none}
-    .equote{padding:40px 28px}
+  footer{padding:46px 0 66px;color:var(--fg-3);font-family:'Karla',sans-serif;font-size:.82rem;line-height:1.8;border-top:1px solid var(--rule)}
+  footer a{color:var(--fg-2)}
+
+  @media(max-width:720px){
+    body{font-size:18px}
+    .wrap{padding:0 22px}
+    .masthead{padding:20px 0 16px}
+    nav{gap:18px}
+    .bio{grid-template-columns:1fr;gap:30px}
+    .bio figure{max-width:210px}
+    .album{grid-template-columns:1fr;gap:28px}
+    .book{grid-template-columns:74px 1fr;gap:18px}
+    .songs{columns:1}
+    .opening{padding:54px 0 46px}
+    section{padding:48px 0}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#" onclick="go('life');return false;">C.E.<b>Shy</b></a>
-    <div class="nav-right">
-      <nav class="menu">
-        <button class="navlink active" data-nav="life" onclick="go('life')">Life &amp; Work</button>
-        <button class="navlink" data-nav="prison" onclick="go('prison')">Prison Works</button>
-        <button class="navlink" data-nav="music" onclick="go('music')">Music</button>
-      </nav>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch between warm and bold themes">
-        <span class="tt-light">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          Warm
-        </span>
-        <span class="tt-dark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          Bold
-        </span>
-      </button>
-    </div>
+<header>
+  <div class="wrap masthead">
+    <a class="sitename" href="#" onclick="show('work');return false;">C. E. Shy <i>— Mutawaf Abdus Shaheed</i></a>
+    <nav>
+      <button class="on" data-p="work" onclick="show('work')">Writing</button>
+      <button data-p="prison" onclick="show('prison')">Prison Work</button>
+      <button data-p="music" onclick="show('music')">Music</button>
+    </nav>
   </div>
 </header>
 
-<!-- ============ PAGE 1 : LIFE & WORK ============ -->
-<main id="life" class="page show">
-  <section class="hero">
-    <div class="wrap">
-      <div class="kicker">Author · Poet · Imam — Cleveland, Ohio</div>
-      <h1>C.E.<br><span class="out">Shy</span></h1>
-      <div class="names"><b>Clyde E. Shy Jr.</b> &nbsp;·&nbsp; Imam Mutawaf Abdus Shaheed</div>
-      <p class="lede">Novellas, flash fiction, and poetry from a writer whose life moved through free-jazz Cleveland, Stockholm, and more than fifty years of faith and ministry.</p>
-      <p class="pull">"Stuff happens for a reason."</p>
-    </div>
-  </section>
+<!-- ================= WRITING ================= -->
+<main id="work" class="page on">
 
-  <section class="block">
+  <div class="opening">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-idx">01</span><h2 class="sec-title">The Life</h2><span class="sec-meta">Biography · b. 1943</span></div>
-      <div class="bio-grid">
-        <figure class="portrait">
-          <img src="https://www.innerchildpress.com/resources/Mutawaf%20Author%20Pic.jpg.opt413x438o0%2C0s413x438.jpg" alt="Portrait of C. E. Shy (Mutawaf Abdus Shaheed)" loading="lazy">
-          <div class="cap">Imam Mutawaf Abdus Shaheed</div>
-        </figure>
-        <div class="bio-body">
-          <p><b>C. E. Shy has been writing since the seventh grade.</b> He continued through high school until sports took over, and after graduation worked at the White Motors Company, where he wrote for the company paper and started a column called "The Poet's Corner" — his first published work.</p>
-          <p>With a one-way ticket, he moved to Sweden, writing narratives for a photographer whose images sold to newspapers and magazines. He taught himself the bass and joined the first generation of free-jazz players, performing alongside <b>Albert Ayler</b>.</p>
-          <p>Back in the States, he joined the Muntu Poets workshop run by Russell Atkins and Norman Jordan, 1966–68. In April 1969 he took the shahada, becoming <b>Mutawaf Abdus Shaheed</b>, and a year later was elected imam of Cleveland's Masjid al-Mu'min — a role he holds to this day.</p>
-          <p>After years of silence he returned to writing in the late 1990s — novellas, flash fiction, poetry — and joined a Cleveland workshop in 2011. He is, by his own account, likely one of the last old-school imams from the Dar ul Islam era.</p>
-          <div class="stats">
-            <div class="stat"><div class="n">1943</div><div class="l">Born · Cleveland</div></div>
-            <div class="stat"><div class="n">1966</div><div class="l">Muntu Poets</div></div>
-            <div class="stat"><div class="n">1970</div><div class="l">Elected Imam</div></div>
-            <div class="stat"><div class="n">3</div><div class="l">Names, One Voice</div></div>
+      <h1>Novellas, flash fiction<br>and poetry.</h1>
+      <p class="alt">Clyde E. Shy Jr., born Cleveland, 1943. Writing as C. E. Shy.</p>
+      <p class="intro">He published his first poems in a truck plant newspaper, spent the sixties playing bass behind Albert Ayler, converted to Islam in 1969, and put down the pen for thirty years before picking it back up.</p>
+      <div class="said">
+        <q>My goal is to keep writing until I stop, until I can no longer hear.</q>
+        <p class="attr">Author biography, Arteidolia</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="bio">
+        <div class="body-copy">
+          <h2>Life</h2>
+          <p>He began writing in the seventh grade, encouraged by an English teacher, and kept at it through high school until sports took over. After graduating he went to work at the White Motors Company, a truck assembly plant in Cleveland, and talked the editor of the company paper into running a poetry column. He called it <em>The Poet's Corner</em>. Only one other person ever contributed, a woman who worked in the office.</p>
+          <p>In 1963 he bought a one-way ticket to Stockholm. He wrote stories to accompany a photographer's pictures, which sold to newspapers and magazines, and he taught himself the bass. Back in Cleveland he joined the Muntu Poets, a workshop run by Russell Atkins and Norman Jordan, and played through the city's short, intense free jazz years.</p>
+          <p>In April 1969 he took the shahada and became <strong>Mutawaf Abdus Shaheed</strong>. He stopped playing in 1970, the same year he was elected imam of Masjid al-Mu'min, a position he still holds. He also stopped writing, for close to three decades.</p>
+          <p>He started again in the late nineties and has not paused since. He now counts more than forty published books across poetry, novellas, short stories and flash fiction, most of them with Inner Child Press. He describes himself as probably one of the last old-school imams from the Dar ul Islam era.</p>
+          <div class="dates">
+            <div><span>1943</span> Born in Cleveland, Ohio</div>
+            <div><span>1963</span> Stockholm; teaches himself bass</div>
+            <div><span>1966</span> Joins the Muntu Poets</div>
+            <div><span>1969</span> Takes the shahada</div>
+            <div><span>1970</span> Elected imam; stops playing</div>
+            <div><span>1990s</span> Returns to writing</div>
           </div>
         </div>
+        <figure>
+          <img src="https://www.innerchildpress.com/resources/Mutawaf%20Author%20Pic.jpg.opt413x438o0%2C0s413x438.jpg" alt="C. E. Shy" loading="lazy">
+          <figcaption>Photograph courtesy of Inner Child Press</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <section>
     <div class="wrap">
-      <div class="sec-head"><span class="sec-idx">02</span><h2 class="sec-title">The Books</h2><span class="sec-meta">Inner Child Press, Ltd.</span></div>
-      <div class="books" id="bookgrid"></div>
+      <h2>Books</h2>
+      <p class="standfirst">Published by Inner Child Press, Ltd., edited by hülya n. yılmaz.</p>
+      <div id="books"></div>
+      <p class="note">Where a book carries the author's own preface, it is quoted rather than summarised. Titles without a note are listed by form and year only.</p>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-idx">03</span><h2 class="sec-title">Anthologies</h2><span class="sec-meta">Collected &amp; Shared Voices</span></div>
-      <div class="anth-list">
-        <div class="anth"><span class="yr">2022</span><div><h4>World Healing, World Peace</h4><p>Contributor to Inner Child Press's biennial poetry anthology for peace.</p></div><span class="role">Contributor · Foreword</span></div>
-        <div class="anth"><span class="yr">2016</span><div><h4>The Muntu Poets — Volume 2</h4><p>"47 Years Later," with Russell Atkins, Norman Jordan, and the Cleveland circle.</p></div><span class="role">Contributing Poet</span></div>
-        <div class="anth"><span class="yr">—</span><div><h4>The Muntu Poets of Cleveland</h4><p>The workshop that shaped him, gathered into print.</p></div><span class="role">Contributing Poet</span></div>
-        <div class="anth"><span class="yr">×8</span><div><h4>County Library Poetry Collections</h4><p>Published four times in anthologies and eight times across county library systems' poetry books.</p></div><span class="role">Selected Poems</span></div>
+  <section>
+    <div class="wrap narrow">
+      <h2>Anthologies</h2>
+      <p class="standfirst">He has appeared in four anthologies and, by his count, eight times in county library poetry collections.</p>
+      <div class="anthology">
+        <img src="https://m.media-amazon.com/images/I/81UqhAW91aL._SY522_.jpg" alt="The Muntu Poets, Anthology Volume Two" loading="lazy">
+        <div>
+          <h3><a href="https://www.amazon.com/Muntu-Poets-Anthology-Russell-Atkins-ebook/dp/B01AC6XXV4" target="_blank" rel="noopener">The Muntu Poets, Volume Two</a></h3>
+          <p class="meta">Forty-Seven Years Later, with Russell Atkins</p>
+          <p>The Cleveland workshop that took him in during 1966, gathered again decades later alongside Norman Jordan, Sababa Akili, Elmer Buford and the rest of the circle.</p>
+        </div>
+      </div>
+      <div class="anthology">
+        <img src="https://m.media-amazon.com/images/I/61J1CJhJk4L._SY522_.jpg" alt="World Healing, World Peace 2022" loading="lazy">
+        <div>
+          <h3><a href="https://www.amazon.com/World-Healing-Peace-2022/dp/1952081696" target="_blank" rel="noopener">World Healing, World Peace</a></h3>
+          <p class="meta">Inner Child Press, 2022</p>
+          <p>A biennial anthology for peace, running since 2012. He contributed poems and a foreword.</p>
+        </div>
+      </div>
+      <div class="anthology">
+        <img src="https://m.media-amazon.com/images/I/61WUbi1QaFL._SY522_.jpg" alt="The Year of the Poet XIII, June 2026" loading="lazy">
+        <div>
+          <h3><a href="https://www.amazon.com/Year-Poet-XIII-June-2026/dp/1961498928" target="_blank" rel="noopener">The Year of the Poet XIII</a></h3>
+          <p class="meta">Inner Child Press, June 2026</p>
+          <p>A monthly anthology series he writes forewords for. Writing on fearlessness in an earlier volume, he put it plainly: speaking the truth in front of a tyrant counts, and knowing when to hold back is not the same as being afraid.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-idx">04</span><h2 class="sec-title">Essays</h2><span class="sec-meta">Arteidolia · The Black American Muslim</span></div>
-      <div class="equote">
-        <span class="mark">&ldquo;</span>
-        <blockquote>The existence of intellectual superiority, held by any group, is a myth — or, if you prefer, a lie.</blockquote>
-        <cite>— from "Those," Arteidolia, September 2020</cite>
+  <section>
+    <div class="wrap narrow">
+      <h2>With visual artists</h2>
+      <p class="standfirst">Writing as <em>Proet</em>, his own word for it, he has published a run of collaborations in Arteidolia's <em>swifts &amp; slows</em>. His poems run against photographs and collage. It is work he has been doing since Stockholm, when he wrote stories to fit another man's pictures.</p>
+      <div class="collab">
+        <figure><img src="https://www.arteidolia.com/wp-content/uploads/2021/02/join-the-team-for-site.jpg" alt="Décollage by John Greiner" loading="lazy"></figure>
+        <h3><a href="https://www.arteidolia.com/mulberry-bushes-looking-for-a-cherry-m-a-shaheed-john-greiner/" target="_blank" rel="noopener">Mulberry Bushes Looking for a Cherry</a></h3>
+        <p class="meta">With John Greiner, décollages · swifts &amp; slows, March 2021</p>
+        <p>Greiner is a writer and visual artist in New York City. They have also published <em>Drifting Around at 3am</em> together.</p>
       </div>
-      <div class="essay-grid">
-        <div class="ecard"><div class="where">Arteidolia · 2020</div><h4>Those</h4><p>A meditation on the myth of superiority and the unrealized potential of a nation.</p></div>
-        <div class="ecard"><div class="where">The Black American Muslim</div><h4>On Mass Incarceration</h4><p>A "Politics 101" series confronting jails, terrorism, and justice from inside decades of ministry.</p></div>
-        <div class="ecard"><div class="where">Foreword</div><h4>God Bless the Child</h4><p>An introduction to Mahmoud Andrade Ibrahim's reflections of a Black American Muslim.</p></div>
-        <div class="ecard"><div class="where">Essays · Faith &amp; Memory</div><h4>1962, Police Brutality</h4><p>Among his essays on Islam, identity, and the Cleveland he came of age in.</p></div>
+      <div class="collab">
+        <figure><img src="https://www.arteidolia.com/wp-content/uploads/2020/10/image.jpg" alt="Photograph by Tania David" loading="lazy"></figure>
+        <h3><a href="https://www.arteidolia.com/m-a-shaheed-tania-david/" target="_blank" rel="noopener">Lingering</a></h3>
+        <p class="meta">With Tania David, photograph · October 2020</p>
+        <p>David works in photo collage, sculpture and mixed media. Originally from New York, she works from a studio outside San Miguel de Allende, Mexico.</p>
+      </div>
+      <div class="collab">
+        <figure><img src="https://www.arteidolia.com/wp-content/uploads/2019/08/interlude.jpg" alt="Photograph by Michael Bussey" loading="lazy"></figure>
+        <h3><a href="https://www.arteidolia.com/interlude-m-a-shaheed-michael-bussey/" target="_blank" rel="noopener">Interlude</a></h3>
+        <p class="meta">With Michael Bussey, photograph · August 2019</p>
+        <p>Bussey grew up in Cleveland and trained as a cartographer before turning to photography, working in the tradition of the West African griot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Essays</h2>
+      <p class="standfirst">He writes essays for Arteidolia and for his own site, The Black American Muslim, on faith, race, Cleveland and imprisonment.</p>
+      <div class="entry">
+        <h3>Done Through All Available Outlets</h3>
+        <p class="meta">Arteidolia, March 2021</p>
+        <p>On the many faces of American racism, and on pain. He quotes an old friend: the only way a person can know your pain is to feel it themselves.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://www.arteidolia.com/those-m-a-shaheed/" target="_blank" rel="noopener">Those</a></h3>
+        <p class="meta">Arteidolia, September 2020</p>
+        <p>He calls the idea that any group holds intellectual superiority a myth, or, if you prefer, a lie.</p>
+      </div>
+      <div class="entry">
+        <h3>On Mass Incarceration · Jails</h3>
+        <p class="meta">The Black American Muslim</p>
+        <p>Part of a running series on politics and prisons, drawn from fifty years of work inside them.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://www.amazon.com/Dar-Islam-Movement-American-Revisited/dp/1451593821" target="_blank" rel="noopener">The Dar ul Islam Movement</a></h3>
+        <p class="meta">Foreword · Sh. Mahmoud Andrade Ibrahim, 2010</p>
+        <p>An account of the movement he came up in, written by a member who joined at sixteen. He has also written the foreword to Ibrahim's <em>God Bless the Child</em>.</p>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ============ PAGE 2 : PRISON WORKS ============ -->
+<!-- ================= PRISON ================= -->
 <main id="prison" class="page">
-  <section class="page-hero">
+  <div class="opening">
     <div class="wrap">
-      <div class="kicker">A Ministry Behind the Walls</div>
-      <h1>Prison Works</h1>
-      <p class="lede">In the early 1970s, C. E. Shy founded and led one of the first Islamic prison programs in the United States — and a half-century of writing has carried that work forward.</p>
-    </div>
-  </section>
-  <div class="wrap">
-    <div class="prose">
-      <p><span class="marker">The Program</span>Recognized through a contract with an African Muslim organization, his program served Muslim inmates across Ohio's prisons with a simple, radical aim: to tend to the spiritual lives of incarcerated men and break the cycle of recidivism. It was among the earliest efforts of its kind anywhere in the country.</p>
-      <p>The work did not go unnoticed. In 1973, an <b>Ohio Senate committee</b> in Columbus investigated the program, and the records entered the Congressional file. Today those documents — the 1972 treatment-program papers and correspondence from Ohio, Pennsylvania, and beyond — are preserved in the Imam Mutawaf Abd al-Shaheed collection and at the Western Reserve Historical Society.</p>
-      <div class="feature">
-        <div class="ft-text">
-          <h3>The Glenville Aftermath</h3>
-          <p>Serving as a Muslim minister inside the penitentiary, Shaheed met death-row inmate Fred "Ahmed" Evans, a central figure in Cleveland's 1968 Glenville shootout. Those conversations made him an irreplaceable witness to a pivotal chapter of the city's history.</p>
-        </div>
-        <div class="ft-side">
-          <div class="big">1968</div>
-          <h3>A Primary Source</h3>
-          <p>He is a central source — and dedicatee — in James D. Robenalt's <em>Ballots and Bullets</em>, named as one of the author's main sources on Cleveland's black nationalist movement.</p>
-        </div>
-      </div>
-      <p><span class="marker">On the Page</span>Incarceration runs through his writing as both subject and conviction. In <em>The Chess Set</em>, he offers "a constant reminder that we are still in captivity — mentally, physically, and on all the levels of our being here in America." His essays "On Mass Incarceration" and "Jails" extend the argument in prose.</p>
-      <p>He knew confinement personally, too: in the 1960s he was briefly held in Stockholm's Långholmen prison awaiting extradition — an episode he revisits in <em>A Reasonable Facsimile</em>, whose preface recounts the prison program, the Senate inquiry, and his 1972 Hajj.</p>
-      <div class="tagrow">
-        <span class="tag">First U.S. Islamic prison program</span>
-        <span class="tag">1973 Senate inquiry</span>
-        <span class="tag">Prison ministry</span>
-        <span class="tag">Ballots and Bullets</span>
-        <span class="tag">The Chess Set</span>
-      </div>
+      <h1>Prison work</h1>
+      <p class="intro">In the early 1970s he built one of the first Islamic prison programs in the United States, inside the Ohio system. He has been writing about incarceration ever since.</p>
     </div>
   </div>
+
+  <section>
+    <div class="wrap narrow body-copy">
+      <p>The program ran under contract with an African Muslim organisation and served Muslim men across Ohio's prisons. Its aim was practical as much as spiritual: attend to the religious lives of the men inside, and cut the rate at which they came back. Very little like it existed anywhere in the country at the time.</p>
+      <p>In 1973 an Ohio Senate committee in Columbus opened an inquiry into it, and the proceedings entered the Congressional record. The paperwork survives. Treatment program documents from 1972, and correspondence with officials in Ohio, Pennsylvania and other states, sit in the <a href="https://rave.ohiolink.edu/archives/ead/OCLWHi3309" target="_blank" rel="noopener">Masjid al-Mu'min / Islamic Revivalist Movement collection</a> at the Western Reserve Historical Society.</p>
+
+      <h3 style="margin-top:40px">Fred Evans</h3>
+      <p>Working as a Muslim minister in the penitentiary, he came to know Fred "Ahmed" Evans, who led the Black Nationalists of New Libya and was sentenced to death after the Glenville shootout of July 1968. Three policemen and three nationalists were killed that night. Evans died in prison.</p>
+      <p>Those conversations made him one of the few surviving first-hand witnesses to Cleveland's black nationalist movement. James D. Robenalt drew on him heavily for <a href="https://www.chicagoreviewpress.com/ballots-and-bullets-products-9781641603119.php" target="_blank" rel="noopener"><em>Ballots and Bullets</em></a>, the 2018 history of that summer, and named him a principal source.</p>
+
+      <h3 style="margin-top:40px">On the page</h3>
+      <p>Captivity is a standing subject in the poems. Introducing <em>The Chess Set</em> he wrote that he wanted to touch a nerve, to find out whether anyone was still awake, and to keep reminding readers that they remain <em>still in captivity, mentally physically, and on all the levels of our being</em>.</p>
+      <p>He has known the inside of a cell himself. In the sixties he spent a stretch in Långholmen prison in Stockholm, waiting on extradition. He returns to it in <em>A Reasonable Facsimile</em>, whose preface also covers the prison program, the Senate inquiry, and the Hajj he made in 1972 as a guest of Prince Muhammad Faisal.</p>
+    </div>
+  </section>
 </main>
 
-<!-- ============ PAGE 3 : MUSIC ============ -->
+<!-- ================= MUSIC ================= -->
 <main id="music" class="page">
-  <section class="page-hero">
+  <div class="opening">
     <div class="wrap">
-      <div class="kicker">Before the Pen, the Bass</div>
       <h1>Music</h1>
-      <p class="lede">Before he was an imam or an author, Clyde Shy was a self-taught bassist in the first generation of free jazz — playing beside Albert Ayler in the clubs of 1960s Cleveland.</p>
-    </div>
-  </section>
-  <div class="wrap">
-    <div class="prose">
-      <p><span class="marker">Stockholm to La Cave</span>He taught himself the bass in 1964, on a Kay display instrument from Higbee's department store in Cleveland. It was Albert Ayler who urged him toward Sweden, and back home the avant-garde claimed him — playing with Don Ayler, Charles Tyler, and Norman Howard at La Cave and the WHK Auditorium, and jamming in New York lofts among the Jazz Composers' Guild.</p>
-      <div class="feature">
-        <div class="ft-side">
-          <div class="big">2004</div>
-          <h3>Holy Ghost</h3>
-          <p>Revenant Records · Rare &amp; Unissued Recordings, 1962–70. The boxed set earned a Grammy nomination for its package design.</p>
-        </div>
-        <div class="ft-text">
-          <h3>On the Record with Albert Ayler</h3>
-          <p>His playing is preserved on <em>Holy Ghost</em>, the celebrated Albert Ayler box set. Discs three and four hold the Quintet's April 1966 Cleveland sessions at La Cave — with Donald Ayler, Michel Samson, and Ronald Shannon Jackson — on which Shaheed appears on double bass.</p>
-        </div>
-      </div>
-      <p><span class="marker">A Door Closed, Another Opened</span>He stopped playing professionally in 1970, after taking the shahada and being elected imam. But the music never left the work: his poetry keeps a player's ear for rhythm and silence, and he later served as a consultant on Kasper Collin's 2005 documentary <em>My Name Is Albert Ayler</em>.</p>
-      <div class="tagrow">
-        <span class="tag">Double bass</span>
-        <span class="tag">Free jazz · 1960s Cleveland</span>
-        <span class="tag">Albert Ayler Quintet</span>
-        <span class="tag">Revenant Records</span>
-        <span class="tag">Muntu Poets</span>
-      </div>
+      <p class="intro">He taught himself the bass in 1964 and spent six years in the middle of Cleveland's free jazz scene. He gave it up in 1970. In 2026 he released a record.</p>
     </div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <div class="album">
+        <div class="body-copy">
+          <h2>Public Private</h2>
+          <p class="credits">M.A. Shaheed · 2026 · thirteen tracks · 48 minutes</p>
+          <p>His first album under his own name, and his return to music more than fifty years after he stopped playing. The words come first, as they always have.</p>
+          <a class="listen" href="https://open.spotify.com/album/6GaMVyuwxYiSekBZMYt71o" target="_blank" rel="noopener">Listen on Spotify →</a>
+          <div class="songs" id="songs"></div>
+        </div>
+        <div>
+          <iframe src="https://open.spotify.com/embed/album/6GaMVyuwxYiSekBZMYt71o?theme=0" height="400" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Public Private on Spotify"></iframe>
+          <a class="listen" href="https://open.spotify.com/album/3URiwwm4uEygxjxajDClwn" target="_blank" rel="noopener">City of Lights, single →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow body-copy">
+      <h2>Songwriting</h2>
+      <p>The poems were always written for the ear. He spent his twenties playing an instrument that keeps time for everyone else, and the habit stayed in the line breaks. Setting the words to music asked less of him than it might have asked of someone else.</p>
+      <p>The subjects did not change. Love, memory, what the country does to the people in it, and the same plain moral accounting that runs through the essays and the sermons.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow body-copy">
+      <h2>The bass years</h2>
+      <p>He bought a Kay display bass from Higbee's department store in Cleveland and taught himself to play it in 1964, when his friend Don Ayler picked up the trumpet to join his older brother's band. Within two years he was working with Albert Ayler, Charles Tyler, Norman Howard, and the players who would become the Black Unity Trio.</p>
+      <p>He can be heard on <a href="https://www.discogs.com/release/724525-Albert-Ayler-Holy-Ghost" target="_blank" rel="noopener"><em>Holy Ghost</em></a>, the Revenant box set of rare and unissued Ayler recordings released in 2004. His playing appears on the third and fourth discs, taken from two April 1966 nights at La Cave with Don Ayler on trumpet, Michel Samson on violin and Ronald Shannon Jackson on drums.</p>
+      <p>Asked years later what Ayler's music meant, he said: <em>Albert is his music. His music is everywhere, touches everything.</em></p>
+      <p>He stopped in 1970. He had a child, he was getting older, and the scene was changing in ways he did not care for; players were getting desperate enough to take any work going. He decided he could earn a living some other way and keep writing. He later advised Kasper Collin on the 2005 documentary <a href="https://mubi.com/en/us/films/my-name-is-albert-ayler" target="_blank" rel="noopener"><em>My Name Is Albert Ayler</em></a>.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap foot-inner">
-    <div>
-      <div class="fbrand">C.E.<b>Shy</b></div>
-      <p style="margin-top:11px">Clyde E. Shy Jr. · Imam Mutawaf Abdus Shaheed. Books published by <a href="https://www.innerchildpress.com/c-e-shy.php" target="_blank" rel="noopener">Inner Child Press, Ltd.</a></p>
-    </div>
-    <p>Novellas · Flash Fiction · Poetry<br>Cleveland, Ohio</p>
+  <div class="wrap">
+    <p>C. E. Shy · Clyde E. Shy Jr. · Imam Mutawaf Abdus Shaheed · Cleveland, Ohio</p>
+    <p>Books from <a href="https://www.innerchildpress.com/c-e-shy.php" target="_blank" rel="noopener">Inner Child Press, Ltd.</a> · Collaborations at <a href="https://www.arteidolia.com/swifts-slows-m-a-shaheed/" target="_blank" rel="noopener">Arteidolia</a> · Music as <a href="https://open.spotify.com/artist/2PbesI5Q9zwOvEtvvyn1VQ" target="_blank" rel="noopener">M.A. Shaheed</a></p>
   </div>
 </footer>
 
 <script>
-  const BASE="https://www.innerchildpress.com/resources/";
-  const GR="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/";
-  const books=[
-    {t:"A Reasonable Facsimile",m:"Reflections · 2024",d:"The thoughts of an imam and elder.",p:"$14.95",img:"A%20Reasonable%20Facsimile%20FRONT%20Cover.jpg.opt428x641o0%2C0s428x641.jpg",fb:GR+"1767438256i/246077366.jpg"},
-    {t:"I'm in Your Head",m:"Poetry · 2024",d:"Poems that needed to be revisited.",p:"$14.95",img:"I%27m%20in%20your%20head%20Front%20Cover%203.jpg.opt554x830o0%2C0s554x830.jpg",fb:GR+"1719454769i/215513836.jpg"},
-    {t:"Emotions",m:"Poetry",d:"A collection of feeling, illustrated.",p:"$11.95",img:"C%20E%20SHY%20EMOTIONS%20FRONT%20COVER%20FINAL.jpg.opt548x822o0%2C0s548x822.jpg",fb:GR+"1697131049i/199547231.jpg"},
-    {t:"The Truth Has Consequences",m:"Poetry · 2022",d:"\u201CThe truth is a living thing that never changes.\u201D",p:"$11.95",img:"The%20Truth%20Front%20Cover%20FINAL.jpg.opt559x838o0%2C0s559x838.jpg",fb:GR+"1671969889i/75282939.jpg"},
-    {t:"The Visitation",m:"Novella",d:"A short fiction of presence and reckoning.",p:"$13.95",img:"The%20Visitation%20CE%20Shy%20Front%20Cover%202.jpg.opt413x619o0%2C0s413x619.jpg",fb:GR+"1681604469i/121434284.jpg"},
-    {t:"Three Novellas",m:"Fiction",d:"The House · Cyberman · Five Minutes Past Midnight.",p:"$12.95",img:"3%20Novellas%20%20C%20E%20Shy%20FRONT%20Cover%20FINAL.jpg.opt421x631o0%2C0s421x631.jpg",fb:GR+"1672588967i/75473166.jpg"},
-    {t:"The Chess Set",m:"Poetry · 2021",d:"\u201CWe are still in captivity.\u201D",p:"$12.95",img:"The%20Chess%20Set%20CE%20SHY%20Mock%204.jpg.opt428x641o0%2C0s428x641.jpg",fb:""},
-    {t:"The Fireside & Armchair Collections, Vol. I",m:"Flash Fiction · 2021",d:"Short stories for the long evening.",p:"$12.95",img:"Fireside%20FINAL.jpg.opt892x1338o0%2C0s892x1338.jpg",fb:GR+"1668882343i/63355784.jpg"},
-    {t:"Come With Me",m:"Fiction",d:"An invitation into the narrative.",p:"$12.95",img:"Come%20With%20Me%20Front%20Cover%201%20Mock.jpg.opt429x644o0%2C0s429x644.jpg",fb:GR+"1678294797i/87007871.jpg"},
-    {t:"The Substitute",m:"Short Fiction",d:"On substitutions, and what fills a life.",p:"$12.95",img:"The%20Substitue%20Mutawaf%20Shaheed%201A.jpg.opt892x1338o0%2C0s892x1338.jpg",fb:""}
-  ];
-  document.getElementById('bookgrid').innerHTML=books.map(b=>{
-    const fb=b.fb?` onerror="this.onerror=null;this.src='${b.fb}'"`:"";
-    return `<article class="book"><div class="cover"><img src="${BASE}${b.img}" alt="Cover of ${b.t}" loading="lazy"${fb}></div><h4>${b.t}</h4><div class="meta">${b.m}</div><div class="desc">${b.d}</div><div class="price">${b.p} · Inner Child Press</div></article>`;
-  }).join("");
+const ICP="https://www.innerchildpress.com/resources/";
+const GR="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/";
 
-  function go(id){
-    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));
-    document.querySelectorAll('.navlink').forEach(n=>n.classList.toggle('active',n.dataset.nav===id));
-    window.scrollTo({top:0});
-  }
-  function toggleTheme(){
-    const html=document.documentElement;
-    html.setAttribute('data-theme', html.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
-  }
+const books=[
+  {title:"A Reasonable Facsimile",form:"Reflections · 2024",img:"A%20Reasonable%20Facsimile%20FRONT%20Cover.jpg.opt428x641o0%2C0s428x641.jpg",alt:GR+"1767438256i/246077366.jpg",
+   quote:"If something isn't moving, it's stagnant—or dead.",cite:"From the preface"},
+  {title:"I'm in Your Head",form:"Poetry · 2024",img:"I%27m%20in%20your%20head%20Front%20Cover%203.jpg.opt554x830o0%2C0s554x830.jpg",alt:GR+"1719454769i/215513836.jpg",
+   quote:"Stuff happens for a reason.",cite:"From the preface"},
+  {title:"The Truth Has Consequences",form:"Poetry · 2022",img:"The%20Truth%20Front%20Cover%20FINAL.jpg.opt559x838o0%2C0s559x838.jpg",alt:GR+"1671969889i/75282939.jpg"},
+  {title:"The Chess Set",form:"Poetry · 2021",img:"The%20Chess%20Set%20CE%20SHY%20Mock%204.jpg.opt428x641o0%2C0s428x641.jpg",alt:"",
+   quote:"still in captivity, mentally physically, and on all the levels of our being",cite:"From the prologue"},
+  {title:"The Fireside and Armchair Collections, Volume One",form:"Flash fiction · 2021",img:"Fireside%20FINAL.jpg.opt892x1338o0%2C0s892x1338.jpg",alt:GR+"1668882343i/63355784.jpg"},
+  {title:"Three Novellas",form:"Fiction",img:"3%20Novellas%20%20C%20E%20Shy%20FRONT%20Cover%20FINAL.jpg.opt421x631o0%2C0s421x631.jpg",alt:GR+"1672588967i/75473166.jpg",
+   contains:"Contains <em>The House</em>, <em>Cyberman</em> and <em>Five Minutes Past Midnight</em>."},
+  {title:"Emotions",form:"Poetry",img:"C%20E%20SHY%20EMOTIONS%20FRONT%20COVER%20FINAL.jpg.opt548x822o0%2C0s548x822.jpg",alt:GR+"1697131049i/199547231.jpg",
+   contains:"Illustrated by William S. Peters Sr. and Inner Child Press."},
+  {title:"The Visitation",form:"Novella",img:"The%20Visitation%20CE%20Shy%20Front%20Cover%202.jpg.opt413x619o0%2C0s413x619.jpg",alt:GR+"1681604469i/121434284.jpg"},
+  {title:"Come With Me",form:"Fiction",img:"Come%20With%20Me%20Front%20Cover%201%20Mock.jpg.opt429x644o0%2C0s429x644.jpg",alt:GR+"1678294797i/87007871.jpg"},
+  {title:"The Substitute",form:"Short fiction",img:"The%20Substitue%20Mutawaf%20Shaheed%201A.jpg.opt892x1338o0%2C0s892x1338.jpg",alt:""}
+];
+
+document.getElementById('books').innerHTML=books.map(b=>{
+  const fallback=b.alt?` onerror="this.onerror=null;this.src='${b.alt}'"`:"";
+  let extra="";
+  if(b.quote) extra=`<blockquote>${b.quote}<cite>${b.cite}</cite></blockquote>`;
+  else if(b.contains) extra=`<p class="contains">${b.contains}</p>`;
+  return `<article class="book">
+    <img src="${ICP}${b.img}" alt="${b.title}" loading="lazy"${fallback}>
+    <div><h3>${b.title}</h3><p class="form">${b.form}</p>${extra}</div>
+  </article>`;
+}).join("");
+
+const songs=["Hit & Run","Closed","Foretold","O.M.G","Hardcore","Music Talking","Lets Talk Love","Son (redone)","Trained Heart","Sketches of Pain","Record Player","Sun-Tu","Outro"];
+document.getElementById('songs').innerHTML=songs.map((s,i)=>
+  `<div><span>${i+1}</span>${s}</div>`).join("");
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
