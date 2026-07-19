@@ -93,7 +93,26 @@
   .book blockquote{font-style:italic;color:var(--fg-2);border-left:2px solid var(--rule);padding-left:16px;font-size:1rem}
   .book blockquote cite{display:block;font-style:normal;font-family:'Karla',sans-serif;font-size:.74rem;color:var(--fg-3);margin-top:7px}
   .book .contains{color:var(--fg-2);font-size:1rem}
+  .buy{margin-top:11px;font-family:'Karla',sans-serif;font-size:.78rem}
+  .buy a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid var(--rule-soft);padding-bottom:1px}
+  .buy a:hover{border-bottom-color:var(--accent-2)}
+  .buy span{color:var(--rule);margin:0 9px}
   .note{font-family:'Karla',sans-serif;font-size:.82rem;color:var(--fg-3);margin-top:34px;padding-top:18px;border-top:1px solid var(--rule-soft)}
+
+  /* ---------- back to top ---------- */
+  #totop{
+    position:fixed;right:24px;bottom:24px;z-index:80;
+    display:flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--bg-2);border:1px solid var(--rule);color:var(--fg-2);
+    cursor:pointer;opacity:0;pointer-events:none;
+    transition:opacity .25s ease,color .2s ease,border-color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #totop.visible{opacity:1;pointer-events:auto}
+  #totop:hover{color:var(--fg);border-color:var(--accent)}
+  #totop:active{background:var(--rule-soft)}
+  #totop svg{width:17px;height:17px;display:block}
 
   /* ---------- lists ---------- */
   .entry{padding:20px 0;border-top:1px solid var(--rule-soft)}
@@ -141,6 +160,7 @@
 
   @media(max-width:720px){
     body{font-size:18px}
+    #totop{right:16px;bottom:16px;width:42px;height:42px}
     .wrap{padding:0 22px}
     .masthead{padding:20px 0 16px}
     nav{gap:18px}
@@ -380,18 +400,22 @@
   </div>
 </footer>
 
+<button id="totop" onclick="toTop()" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <script>
 const ICP="https://www.innerchildpress.com/resources/";
 const GR="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/";
 
 const books=[
   {title:"A Reasonable Facsimile",form:"Reflections · 2024",img:"A%20Reasonable%20Facsimile%20FRONT%20Cover.jpg.opt428x641o0%2C0s428x641.jpg",alt:GR+"1767438256i/246077366.jpg",
-   quote:"If something isn't moving, it's stagnant—or dead.",cite:"From the preface"},
+   quote:"If something isn't moving, it's stagnant—or dead.",cite:"From the preface",isbn:"1961498790"},
   {title:"I'm in Your Head",form:"Poetry · 2024",img:"I%27m%20in%20your%20head%20Front%20Cover%203.jpg.opt554x830o0%2C0s554x830.jpg",alt:GR+"1719454769i/215513836.jpg",
-   quote:"Stuff happens for a reason.",cite:"From the preface"},
-  {title:"The Truth Has Consequences",form:"Poetry · 2022",img:"The%20Truth%20Front%20Cover%20FINAL.jpg.opt559x838o0%2C0s559x838.jpg",alt:GR+"1671969889i/75282939.jpg"},
+   quote:"Stuff happens for a reason.",cite:"From the preface",isbn:"1961498308"},
+  {title:"The Truth Has Consequences",form:"Poetry · 2022",img:"The%20Truth%20Front%20Cover%20FINAL.jpg.opt559x838o0%2C0s559x838.jpg",alt:GR+"1671969889i/75282939.jpg",isbn:"1952081831"},
   {title:"The Chess Set",form:"Poetry · 2021",img:"The%20Chess%20Set%20CE%20SHY%20Mock%204.jpg.opt428x641o0%2C0s428x641.jpg",alt:"",
-   quote:"still in captivity, mentally physically, and on all the levels of our being",cite:"From the prologue"},
+   quote:"still in captivity, mentally physically, and on all the levels of our being",cite:"From the prologue",isbn:"1952081521"},
   {title:"The Fireside and Armchair Collections, Volume One",form:"Flash fiction · 2021",img:"Fireside%20FINAL.jpg.opt892x1338o0%2C0s892x1338.jpg",alt:GR+"1668882343i/63355784.jpg"},
   {title:"Three Novellas",form:"Fiction",img:"3%20Novellas%20%20C%20E%20Shy%20FRONT%20Cover%20FINAL.jpg.opt421x631o0%2C0s421x631.jpg",alt:GR+"1672588967i/75473166.jpg",
    contains:"Contains <em>The House</em>, <em>Cyberman</em> and <em>Five Minutes Past Midnight</em>."},
@@ -402,14 +426,18 @@ const books=[
   {title:"The Substitute",form:"Short fiction",img:"The%20Substitue%20Mutawaf%20Shaheed%201A.jpg.opt892x1338o0%2C0s892x1338.jpg",alt:""}
 ];
 
+const PUB="https://www.innerchildpress.com/c-e-shy.php";
+
 document.getElementById('books').innerHTML=books.map(b=>{
   const fallback=b.alt?` onerror="this.onerror=null;this.src='${b.alt}'"`:"";
   let extra="";
   if(b.quote) extra=`<blockquote>${b.quote}<cite>${b.cite}</cite></blockquote>`;
   else if(b.contains) extra=`<p class="contains">${b.contains}</p>`;
+  let buy=`<a href="${PUB}" target="_blank" rel="noopener">Inner Child Press</a>`;
+  if(b.isbn) buy+=`<span>·</span><a href="https://www.amazon.com/dp/${b.isbn}" target="_blank" rel="noopener">Amazon</a>`;
   return `<article class="book">
     <img src="${ICP}${b.img}" alt="${b.title}" loading="lazy"${fallback}>
-    <div><h3>${b.title}</h3><p class="form">${b.form}</p>${extra}</div>
+    <div><h3>${b.title}</h3><p class="form">${b.form}</p>${extra}<p class="buy">${buy}</p></div>
   </article>`;
 }).join("");
 
@@ -421,7 +449,19 @@ function show(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
   window.scrollTo(0,0);
+  toggleTop();
 }
+
+const topBtn=document.getElementById('totop');
+function toggleTop(){
+  topBtn.classList.toggle('visible',window.scrollY>500);
+}
+function toTop(){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+window.addEventListener('scroll',toggleTop,{passive:true});
+toggleTop();
 </script>
 </body>
 </html>
